@@ -3,18 +3,18 @@
 This repository hosts the Windows installers and update files for the Stock Label Studio desktop app.
 GitHub Pages serves them over HTTPS, and installed apps read them to find and download updates.
 
-To get the app, use the Download button on the Stock Label Studio website. This repository is not a download page.
+There is no customer release yet. This repository is not a download page.
 The app's source code is not here.
 
 ## How an update reaches an installed app
 
 ```mermaid
 flowchart LR
-  A["Approved app version"] --> B["Installer built and signed<br/>by the maintainer"]
+  A["New app version"] --> B["Installer built<br/>and signed"]
   B --> C["Release files added to<br/>this repository"]
   C --> D["GitHub Pages serves<br/>the files over HTTPS"]
   D --> E["Installed app reads<br/>latest.json for its channel"]
-  E --> F{"Channel, signature,<br/>size and SHA-256 match?"}
+  E --> F{"Right channel, newer version,<br/>valid signature, size and SHA-256?"}
   F -- "Yes" --> G["Update installs.<br/>The user's data stays."]
   F -- "No" --> H["Update is refused.<br/>The app keeps working."]
 ```
@@ -60,12 +60,7 @@ A Release Candidate app installs next to the Stable app and never touches its da
 | `installer`, `bytes`, `sha256` | The installer file name, size and SHA-256 |
 | `stagedAt` | When the release files were prepared (UTC) |
 
-## Rules that keep updates safe
+## Update safety
 
-- A published version is never replaced or deleted. A problem is fixed by publishing a higher version.
-- Versions on a channel only go up. Installed apps refuse an older version.
-- Every installer is signed with its channel's own updater key. Installed apps refuse any file whose signature,
-  size or SHA-256 does not match the manifest.
-- The address of this site never changes. Installed apps have it built in and do not follow redirects, so a moved
-  site or a custom domain would stop updates.
-- No signing key, password or other secret is ever stored here.
+Updates are signed, and the app checks each one before it installs. If a check fails, nothing is installed and the
+app keeps working. A published version is never replaced: a problem is fixed by publishing a higher version.

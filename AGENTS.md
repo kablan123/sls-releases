@@ -11,10 +11,15 @@ repository (Desktop release process); this repository holds only its output and 
 
 ## Rules
 
-- Never edit, replace, rename or delete a file under a channel folder (`rc/`, `stable/`). Release files are written
-  only by the release tooling in the app repository, on the maintainer's PC.
-- Never change GitHub Pages settings, add a custom domain or move the site: installed apps would stop updating.
+- Never edit, replace, rename or delete a file under a channel folder (`rc/`, `stable/`) or `download/`. Release
+  files are written only by the release tooling in the app repository.
+- A published version is never replaced. Versions on a channel only go up; a problem is fixed by publishing a
+  higher version.
+- Never change GitHub Pages settings, add a custom domain or move the site. Installed apps have the address built
+  in and do not follow redirects, so they would stop updating.
 - Never commit a signing key, password, token or any other secret.
+- When `stable/` or `download/` is first published, update the README's channel table, layout and the line saying
+  there is no customer release, in the same pull request.
 - Documentation changes (`README.md`, `AGENTS.md`) are made in a draft pull request with an independent review.
   Merging publishes them on the live site, so a merge needs the owner's approval in their own words.
 - Shared documentation rules: `ES DOC-01`, `ES DOC-05`, `ES DOC-06` and `ES DOC-09` from
